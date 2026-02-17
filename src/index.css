@@ -1,0 +1,123 @@
+@import '@fontsource/press-start-2p';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 8%;
+    --foreground: 120 80% 75%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 120 80% 75%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 120 80% 75%;
+
+    --primary: 120 80% 55%;
+    --primary-foreground: 220 20% 8%;
+
+    --secondary: 200 60% 20%;
+    --secondary-foreground: 120 60% 80%;
+
+    --muted: 220 15% 16%;
+    --muted-foreground: 120 20% 50%;
+
+    --accent: 0 75% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 120 40% 25%;
+    --input: 120 40% 25%;
+    --ring: 120 80% 55%;
+
+    --radius: 0.25rem;
+
+    --warning: 45 100% 55%;
+    --warning-foreground: 220 20% 8%;
+
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 120 80% 75%;
+    --sidebar-primary: 120 80% 55%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 200 60% 20%;
+    --sidebar-accent-foreground: 120 60% 80%;
+    --sidebar-border: 120 40% 25%;
+    --sidebar-ring: 120 80% 55%;
+
+    --game-glow: 0 0 20px hsl(120 80% 55% / 0.3);
+    --game-text-shadow: 0 0 10px hsl(120 80% 55% / 0.8);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Press Start 2P', monospace;
+    image-rendering: pixelated;
+  }
+}
+
+@layer utilities {
+  .game-glow {
+    box-shadow: var(--game-glow);
+  }
+
+  .game-text-glow {
+    text-shadow: var(--game-text-shadow);
+  }
+
+  .scanlines {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(120 80% 55% / 0.03) 2px,
+      hsl(120 80% 55% / 0.03) 4px
+    );
+    pointer-events: none;
+  }
+
+  .crt-curve {
+    border-radius: 1rem;
+    box-shadow:
+      inset 0 0 60px hsl(120 80% 55% / 0.05),
+      0 0 30px hsl(120 80% 55% / 0.15);
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .animate-blink {
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translate(0); }
+    25% { transform: translate(-3px, 2px); }
+    50% { transform: translate(2px, -3px); }
+    75% { transform: translate(-2px, 1px); }
+  }
+
+  .animate-shake {
+    animation: shake 0.15s linear infinite;
+  }
+
+  @keyframes glitch {
+    0% { clip-path: inset(0 0 90% 0); transform: translateX(-2px); }
+    20% { clip-path: inset(30% 0 50% 0); transform: translateX(2px); }
+    40% { clip-path: inset(60% 0 20% 0); transform: translateX(-1px); }
+    60% { clip-path: inset(10% 0 70% 0); transform: translateX(3px); }
+    80% { clip-path: inset(80% 0 5% 0); transform: translateX(-2px); }
+    100% { clip-path: inset(0 0 90% 0); transform: translateX(0); }
+  }
+}
